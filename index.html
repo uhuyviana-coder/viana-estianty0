@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jam Digital Modern</title>
+    <style>
+        /* Gaya Tampilan (CSS) */
+        body {
+            background-color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .clock {
+            color: #00ff88;
+            font-size: 80px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            border: 5px solid #00ff88;
+            padding: 20px 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px #00ff88;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="clock" id="displayJam">00:00:00</div>
+
+    <script>
+        // Logika Jam (JavaScript)
+        function updateJam() {
+            const sekarang = new Date();
+            
+            let jam = sekarang.getHours().toString().padStart(2, '0');
+            let menit = sekarang.getMinutes().toString().padStart(2, '0');
+            let detik = sekarang.getSeconds().toString().padStart(2, '0');
+
+            const formatWaktu = jam + ":" + menit + ":" + detik;
+            document.getElementById('displayJam').textContent = formatWaktu;
+        }
+
+        // Jalankan fungsi setiap 1 detik
+        setInterval(updateJam, 1000);
+
+        // Panggil sekali di awal agar tidak menunggu 1 detik pertama
+        updateJam();
+    </script>
+
+</body>
+</html>
